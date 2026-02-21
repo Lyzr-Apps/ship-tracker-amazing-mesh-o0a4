@@ -1,0 +1,35 @@
+{
+  "app_name": "ShipTrack",
+  "pattern": "multiple_independent_agents",
+  "agents": {
+    "task_logging_agent": {
+      "agent_id": "6999ee35fb33449221e80715",
+      "name": "Task Logging Agent",
+      "type": "json",
+      "file_output": false,
+      "image_output": false,
+      "voice_output": false
+    },
+    "peer_task_agent": {
+      "agent_id": "6999ee35cc3835ec2882f1cb",
+      "name": "Peer Task Agent",
+      "type": "json",
+      "file_output": false,
+      "image_output": false,
+      "voice_output": false
+    },
+    "report_generator_agent": {
+      "agent_id": "6999ee35324628f3ee067121",
+      "name": "Report Generator Agent",
+      "type": "json",
+      "file_output": true,
+      "image_output": false,
+      "voice_output": false
+    }
+  },
+  "agent_ids": [
+    "6999ee35fb33449221e80715",
+    "6999ee35cc3835ec2882f1cb",
+    "6999ee35324628f3ee067121"
+  ]
+}

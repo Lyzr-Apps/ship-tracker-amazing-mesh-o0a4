@@ -1,0 +1,32 @@
+{
+  "agent_name": "Peer Task Agent",
+  "agent_id": "6999ee35cc3835ec2882f1cb",
+  "description": "Manages peer-requested task entries, tracks assignment details and completion status, updates task state (pending/in-progress/completed), and provides status summaries",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "task_id": "string",
+    "action": "string",
+    "description": "string",
+    "requester": "string",
+    "priority": "string",
+    "deadline": "string",
+    "task_status": "string",
+    "completion_timestamp": "string",
+    "summary_message": "string"
+  },
+  "example_response": {
+    "status": "success or error",
+    "task_id": "Unique ID for the peer task",
+    "action": "Action performed: created, updated, deleted",
+    "description": "Task description",
+    "requester": "Person who requested the task",
+    "priority": "Priority level: low, medium, high",
+    "deadline": "Task deadline",
+    "task_status": "Current status: pending, in-progress, completed",
+    "completion_timestamp": "When task was completed, empty if not completed",
+    "summary_message": "Human-readable summary of the action"
+  }
+}

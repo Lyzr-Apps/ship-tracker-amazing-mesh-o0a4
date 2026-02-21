@@ -1,0 +1,22 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "status": { "type": "string", "description": "success or error" },
+      "task_id": { "type": "string", "description": "Unique ID for the logged task" },
+      "task_type": { "type": "string", "description": "Type of task: packing, counting, loading, sorting, other" },
+      "item": { "type": "string", "description": "Item or product details" },
+      "quantity": { "type": "string", "description": "Quantity processed" },
+      "location": { "type": "string", "description": "Location or zone" },
+      "start_time": { "type": "string", "description": "Start time of the task" },
+      "end_time": { "type": "string", "description": "End time of the task" },
+      "duration_minutes": { "type": "string", "description": "Calculated duration in minutes" },
+      "confirmation_message": { "type": "string", "description": "Human-readable confirmation message" }
+    },
+    "required": ["status", "task_id", "task_type", "item", "quantity", "location", "start_time", "end_time", "duration_minutes", "confirmation_message"],
+    "additionalProperties": false
+  }
+}

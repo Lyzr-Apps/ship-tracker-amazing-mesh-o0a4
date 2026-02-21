@@ -1,0 +1,25 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": true,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "status": { "type": "string", "description": "success or error" },
+      "report_id": { "type": "string", "description": "Unique ID for the report" },
+      "report_type": { "type": "string", "description": "individual or team" },
+      "date_range_start": { "type": "string", "description": "Report period start date" },
+      "date_range_end": { "type": "string", "description": "Report period end date" },
+      "total_tasks_logged": { "type": "string", "description": "Total number of tasks in the period" },
+      "total_hours_worked": { "type": "string", "description": "Total hours worked in the period" },
+      "tasks_by_type": { "type": "string", "description": "JSON string breakdown of tasks by type with counts and hours" },
+      "peer_tasks_total": { "type": "string", "description": "Total peer tasks in the period" },
+      "peer_tasks_completed": { "type": "string", "description": "Number of peer tasks completed" },
+      "completion_rate": { "type": "string", "description": "Peer task completion rate percentage" },
+      "report_summary": { "type": "string", "description": "Human-readable report summary" },
+      "doc_link": { "type": "string", "description": "Link to the generated Google Doc, if available" }
+    },
+    "required": ["status", "report_id", "report_type", "date_range_start", "date_range_end", "total_tasks_logged", "total_hours_worked", "tasks_by_type", "peer_tasks_total", "peer_tasks_completed", "completion_rate", "report_summary", "doc_link"],
+    "additionalProperties": false
+  }
+}

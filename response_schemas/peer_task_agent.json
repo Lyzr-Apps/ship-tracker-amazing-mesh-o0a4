@@ -1,0 +1,22 @@
+{
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "schema": {
+    "type": "object",
+    "properties": {
+      "status": { "type": "string", "description": "success or error" },
+      "task_id": { "type": "string", "description": "Unique ID for the peer task" },
+      "action": { "type": "string", "description": "Action performed: created, updated, deleted" },
+      "description": { "type": "string", "description": "Task description" },
+      "requester": { "type": "string", "description": "Person who requested the task" },
+      "priority": { "type": "string", "description": "Priority level: low, medium, high" },
+      "deadline": { "type": "string", "description": "Task deadline" },
+      "task_status": { "type": "string", "description": "Current status: pending, in-progress, completed" },
+      "completion_timestamp": { "type": "string", "description": "When task was completed, empty if not completed" },
+      "summary_message": { "type": "string", "description": "Human-readable summary of the action" }
+    },
+    "required": ["status", "task_id", "action", "description", "requester", "priority", "deadline", "task_status", "completion_timestamp", "summary_message"],
+    "additionalProperties": false
+  }
+}

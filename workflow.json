@@ -1,0 +1,91 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "User Input",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "task_logging_agent",
+        "type": "Agent",
+        "label": "Task Logging Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "peer_task_agent",
+        "type": "Agent",
+        "label": "Peer Task Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "report_generator_agent",
+        "type": "Agent",
+        "label": "Report Generator Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "task_logging_agent" },
+      { "source": "input_node", "target": "peer_task_agent" },
+      { "source": "input_node", "target": "report_generator_agent" },
+      { "source": "task_logging_agent", "target": "output_node" },
+      { "source": "peer_task_agent", "target": "output_node" },
+      { "source": "report_generator_agent", "target": "output_node" }
+    ]
+  },
+  "agents": [
+    {
+      "agent_id": "6999ee35fb33449221e80715",
+      "name": "Task Logging Agent",
+      "description": "Processes physical task entries (packing, counting, loading), validates fields (task type, item, quantity, location, timestamps), structures data, and returns confirmation with calculated duration",
+      "agent_role": "Shipping Task Logger",
+      "agent_goal": "Validate and log physical shipping tasks with accurate field validation, duration calculation, and structured confirmation responses",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tool_configs": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    {
+      "agent_id": "6999ee35cc3835ec2882f1cb",
+      "name": "Peer Task Agent",
+      "description": "Manages peer-requested task entries, tracks assignment details and completion status, updates task state (pending/in-progress/completed), and provides status summaries",
+      "agent_role": "Peer Task Manager",
+      "agent_goal": "Create, update, and track peer-requested tasks with accurate status management and comprehensive summaries",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tool_configs": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false
+    },
+    {
+      "agent_id": "6999ee35324628f3ee067121",
+      "name": "Report Generator Agent",
+      "description": "Compiles all logged physical tasks and peer-task records, calculates time allocation breakdowns, generates a structured accountability report, and creates a Google Doc with the report content",
+      "agent_role": "Accountability Report Generator",
+      "agent_goal": "Compile task logs and peer-task data into comprehensive accountability reports with time allocation breakdowns, completion metrics, and professional summaries",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tool_configs": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": true
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "agent_name": "Task Logging Agent",
+  "agent_id": "6999ee35fb33449221e80715",
+  "description": "Processes physical task entries (packing, counting, loading), validates fields (task type, item, quantity, location, timestamps), structures data, and returns confirmation with calculated duration",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "task_id": "string",
+    "task_type": "string",
+    "item": "string",
+    "quantity": "string",
+    "location": "string",
+    "start_time": "string",
+    "end_time": "string",
+    "duration_minutes": "string",
+    "confirmation_message": "string"
+  },
+  "example_response": {
+    "status": "success or error",
+    "task_id": "Unique ID for the logged task",
+    "task_type": "Type of task: packing, counting, loading, sorting, other",
+    "item": "Item or product details",
+    "quantity": "Quantity processed",
+    "location": "Location or zone",
+    "start_time": "Start time of the task",
+    "end_time": "End time of the task",
+    "duration_minutes": "Calculated duration in minutes",
+    "confirmation_message": "Human-readable confirmation message"
+  }
+}

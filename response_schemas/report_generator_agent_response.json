@@ -1,0 +1,46 @@
+{
+  "agent_name": "Report Generator Agent",
+  "agent_id": "6999ee35324628f3ee067121",
+  "description": "Compiles all logged physical tasks and peer-task records, calculates time allocation breakdowns, generates a structured accountability report, and creates a Google Doc with the report content",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "status": "string",
+    "report_id": "string",
+    "report_type": "string",
+    "date_range_start": "string",
+    "date_range_end": "string",
+    "total_tasks_logged": "string",
+    "total_hours_worked": "string",
+    "tasks_by_type": "string",
+    "peer_tasks_total": "string",
+    "peer_tasks_completed": "string",
+    "completion_rate": "string",
+    "report_summary": "string",
+    "doc_link": "string"
+  },
+  "example_response": {
+    "status": "success or error",
+    "report_id": "Unique ID for the report",
+    "report_type": "individual or team",
+    "date_range_start": "Report period start date",
+    "date_range_end": "Report period end date",
+    "total_tasks_logged": "Total number of tasks in the period",
+    "total_hours_worked": "Total hours worked in the period",
+    "tasks_by_type": "JSON string breakdown of tasks by type with counts and hours",
+    "peer_tasks_total": "Total peer tasks in the period",
+    "peer_tasks_completed": "Number of peer tasks completed",
+    "completion_rate": "Peer task completion rate percentage",
+    "report_summary": "Human-readable report summary",
+    "doc_link": "Link to the generated Google Doc, if available"
+  },
+  "has_module_outputs": true,
+  "module_outputs_example": {
+    "artifact_files": [
+      {
+        "file_url": "https://example.com/file.pdf"
+      }
+    ]
+  }
+}
